@@ -9,9 +9,11 @@ RUN apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt .
 # setuptools et wheel sont inutiles à l'exécution : on les retire (surface d'attaque réduite)
+# setuptools, wheel et pip sont inutiles à l'exécution : on les retire (surface d'attaque réduite)
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements.txt \
-    && pip uninstall -y setuptools wheel
+    && pip uninstall -y setuptools wheel \
+    && pip uninstall -y pip
 
 COPY . .
 RUN useradd -m app && mkdir -p /app/data && chown -R app /app
