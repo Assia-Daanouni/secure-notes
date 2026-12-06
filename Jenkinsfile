@@ -32,13 +32,13 @@ pipeline {
 
         stage('SAST Bandit') {
             steps {
-                bat 'venv\\Scripts\\bandit -r app.py -ll'
+                bat 'venv\\Scripts\\python -m bandit -r app.py -ll'
             }
         }
 
         stage('Audit dependances') {
             steps {
-                bat 'venv\\Scripts\\pip-audit -r requirements.txt'
+                bat 'venv\\Scripts\\python -m pip_audit -r requirements.txt'
             }
         }
 
