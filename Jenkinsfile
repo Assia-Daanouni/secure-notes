@@ -50,7 +50,7 @@ pipeline {
 
         stage('Build Docker image') {
             steps {
-                bat 'docker build --build-arg BUILD_NUMBER=%TAG% -t %IMAGE%:%TAG% -t %IMAGE%:latest .'
+                bat 'docker build --pull --build-arg BUILD_NUMBER=%TAG% -t %IMAGE%:%TAG% -t %IMAGE%:latest .'
             }
         }
 
